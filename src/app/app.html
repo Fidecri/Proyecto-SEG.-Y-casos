@@ -1,0 +1,25 @@
+<nav class="navbar" *ngIf="isAuthenticated">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <span class="brand-name">🚚 RUTAFLEX</span>
+    </div>
+    
+    <div class="nav-links">
+      <a routerLink="/hojas-viaje" routerLinkActive="active">H.VIAJE</a>
+      <a routerLink="/preliquidaciones" routerLinkActive="active">LIQUIDACION Y PAGOS</a>
+    </div>
+
+    <div class="nav-user">
+      <div class="user-avatar">{{ (username || 'U')[0].toUpperCase() }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ username }}</div>
+        <div class="user-role">{{ userRole }}</div>
+      </div>
+      <button class="btn-logout" (click)="logout()">Salir</button>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <router-outlet />
+</main>

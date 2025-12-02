@@ -1,0 +1,147 @@
+<div class="container">
+  <div class="breadcrumbs">
+    <a routerLink="/hojas-viaje" class="breadcrumb-item">Hojas de Viaje</a>
+    <span class="breadcrumb-separator">›</span>
+    <span class="breadcrumb-item active">Nueva Hoja de Viaje</span>
+  </div>
+
+  <button class="btn-back" (click)="volver()">
+    ← Volver
+  </button>
+
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <h2 class="modal-title">Generar Hoja de Viaje</h2>
+
+      <div *ngIf="success" class="alert alert-success">
+        ✓ {{ successMessage }}
+      </div>
+
+      <div *ngIf="error" class="alert alert-error">
+        ✗ {{ error }}
+      </div>
+
+      <div *ngIf="loading" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>Cargando datos...</p>
+      </div>
+
+      <form [formGroup]="hojaViajeForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Código <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="codigo" 
+              class="form-control"
+              placeholder="HV-2024-001"
+            />
+            <span class="error" *ngIf="hojaViajeForm.get('codigo')?.invalid && hojaViajeForm.get('codigo')?.touched">
+              Código requerido
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label>Chofer <span class="required">*</span></label>
+            <select formControlName="choferId" class="form-control">
+              <option value="">Seleccione un chofer</option>
+              <option *ngFor="let chofer of choferes" [value]="chofer.id">
+                {{ chofer.nombre }} {{ chofer.apellido }} - {{ chofer.dni }}
+              </option>
+            </select>
+            <span class="error" *ngIf="hojaViajeForm.get('choferId')?.invalid && hojaViajeForm.get('choferId')?.touched">
+              Seleccione un chofer
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vehículo <span class="required">*</span></label>
+            <select formControlName="vehiculoId" class="form-control">
+              <option value="">Seleccione un vehículo</option>
+              <option *ngFor="let vehiculo of vehiculos" [value]="vehiculo.id">
+                {{ vehiculo.placa }} - {{ vehiculo.marca }} {{ vehiculo.modelo }}
+              </option>
+            </select>
+            <span class="error" *ngIf="hojaViajeForm.get('vehiculoId')?.invalid && hojaViajeForm.get('vehiculoId')?.touched">
+              Seleccione un vehículo
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label>Ruta <span class="required">*</span></label>
+            <select formControlName="rutaId" class="form-control">
+              <option value="">Seleccione una ruta</option>
+              <option *ngFor="let ruta of rutas" [value]="ruta.id">
+                {{ ruta.codigo }} - {{ ruta.origen }} → {{ ruta.destino }} ({{ ruta.distanciaKm }} km)
+              </option>
+            </select>
+            <span class="error" *ngIf="hojaViajeForm.get('rutaId')?.invalid && hojaViajeForm.get('rutaId')?.touched">
+              Seleccione una ruta
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Fecha Salida <span class="required">*</span></label>
+            <input 
+              type="datetime-local" 
+              formControlName="fechaSalida" 
+              class="form-control"
+            />
+            <span class="error" *ngIf="hojaViajeForm.get('fechaSalida')?.invalid && hojaViajeForm.get('fechaSalida')?.touched">
+              Fecha de salida requerida
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label>Fecha Llegada Estimada <span class="required">*</span></label>
+            <input 
+              type="datetime-local" 
+              formControlName="fechaLlegadaEstimada" 
+              class="form-control"
+            />
+            <span class="error" *ngIf="hojaViajeForm.get('fechaLlegadaEstimada')?.invalid && hojaViajeForm.get('fechaLlegadaEstimada')?.touched">
+              Fecha estimada requerida
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Observaciones</label>
+          <textarea 
+            formControlName="observaciones" 
+            class="form-control"
+            rows="3"
+            placeholder="Ingrese observaciones adicionales..."
+          ></textarea>
+        </div>
+
+        <div class="alert alert-success" *ngIf="success">
+          ✓ {{ successMessage }}
+        </div>
+
+        <div class="alert alert-error" *ngIf="error">
+          ✗ {{ error }}
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="volver()" [disabled]="submitting">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-submit" [disabled]="!hojaViajeForm.valid || submitting">
+            <span *ngIf="!submitting">✓ Generar Hoja de Viaje</span>
+            <span *ngIf="submitting">Procesando...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+</div>

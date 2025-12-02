@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="breadcrumbs">
+    <a routerLink="/hojas-viaje" class="breadcrumb-item">Hojas de Viaje</a>
+    <span class="breadcrumb-separator">›</span>
+    <span class="breadcrumb-item active">Detalles</span>
+  </div>
+
+  <button class="btn-back" (click)="volver()">
+    ← Volver a Lista
+  </button>
+
+  <div *ngIf="hojaViaje" class="content">
+    <div class="info-card">
+      <h2 class="section-title">INFORMACION DEL CHOFER Y VEHICULO</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Nombre del Chofer</span>
+          <span class="value">{{ hojaViaje.chofer.nombre }} {{ hojaViaje.chofer.apellido }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">DNI del Chofer</span>
+          <span class="value">{{ hojaViaje.chofer.dni }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Vehiculo:</span>
+          <span class="value">{{ hojaViaje.vehiculo.placa }} - {{ hojaViaje.vehiculo.marca }} {{ hojaViaje.vehiculo.modelo }}</span>
+        </div>
+        <div class="info-item">
+          <span class="label">Ruta</span>
+          <span class="value">{{ hojaViaje.ruta.origen }} → {{ hojaViaje.ruta.destino }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="entregas-section" *ngIf="hojaViaje.entregas && hojaViaje.entregas.length > 0">
+      <h2 class="section-title">Entregas realizadas</h2>
+      
+      <table class="entregas-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Dirección</th>
+            <th>Ciudad</th>
+            <th>Peso (Kg)</th>
+            <th>Estado</th>
+            <th>Fecha Entrega</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entrega of hojaViaje.entregas">
+            <td>{{ entrega.numeroOrden }}</td>
+            <td>{{ entrega.cliente }}</td>
+            <td>{{ entrega.direccion }}</td>
+            <td>{{ entrega.ciudad }}</td>
+            <td>{{ entrega.pesoKg }}</td>
+            <td>
+              <span 
+                class="badge" 
+                [class.completado]="entrega.estado === 'ENTREGADO'"
+                [class.en-ruta]="entrega.estado === 'EN_RUTA'"
+                [class.pendiente]="entrega.estado === 'PENDIENTE'"
+                [class.rechazado]="entrega.estado === 'RECHAZADO'"
+              >
+                {{ entrega.estado }}
+              </span>
+            </td>
+            <td>{{ entrega.fechaEntrega ? (entrega.fechaEntrega | date:'dd/MM/yyyy HH:mm') : '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn-excel" (click)="descargarExcel()">
+          📊 Descargar Excel
+        </button>
+        <button class="btn-pdf" (click)="descargarPDF()">
+          📄 Descargar PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">Cargando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+</div>

@@ -1,0 +1,144 @@
+<div class="container">
+  <div class="breadcrumbs">
+    <span class="breadcrumb-item active">Preliquidaciones</span>
+  </div>
+
+  <div class="header">
+    <div>
+      <h1 class="title">HOJAS DE PRELIQUIDACION</h1>
+      <p class="subtitle">Verificaramos las hojas de preliquidacacion</p>
+    </div>
+    <button class="btn-primary" (click)="generarNueva()">
+      + GENERAR HOJA DE PRELIQUIDACIÓN
+    </button>
+  </div>
+
+  <div class="filters-card">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Buscar por código:</label>
+        <input 
+          type="text" 
+          placeholder="Codigo de preliquidacion" 
+          [(ngModel)]="filtros.codigo"
+          (input)="buscarConDebounce()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Desde:</label>
+        <input 
+          type="date" 
+          [(ngModel)]="filtros.fechaInicio"
+          (change)="buscar()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Hasta:</label>
+        <input 
+          type="date" 
+          [(ngModel)]="filtros.fechaFin"
+          (change)="buscar()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <button class="btn-clear" (click)="limpiarFiltros()">
+          🗑️ Limpiar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="preliquidacion-list">
+    <div *ngIf="!loading && preliquidaciones.length === 0" class="empty-state">
+      <p>📋 No hay hojas de preliquidación registradas</p>
+      <p class="empty-subtitle">Genera una nueva hoja de preliquidación para comenzar</p>
+    </div>
+    
+    <div *ngFor="let preliq of preliquidaciones" class="preliq-card">
+      <div class="preliq-header">
+        <div>
+          <h3 class="preliq-codigo">{{ preliq.codigo }}</h3>
+          <button class="btn-secondary" (click)="verDetalles(preliq.id)">
+            Detalles
+          </button>
+        </div>
+      </div>
+
+      <div class="preliq-info">
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Fecha Emisión:</span>
+            <span class="value">{{ preliq.fechaEmision | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Hoja Viaje:</span>
+            <span class="value">{{ preliq.hojaViaje.codigo }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Chofer:</span>
+            <span class="value">{{ preliq.hojaViaje.chofer.nombre }} {{ preliq.hojaViaje.chofer.apellido }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Ruta:</span>
+            <span class="value">{{ preliq.hojaViaje.ruta.origen }} → {{ preliq.hojaViaje.ruta.destino }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Costo Total:</span>
+            <span class="value">S/. {{ preliq.costos.total | number:'1.2-2' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Combustible:</span>
+            <span class="value">S/. {{ preliq.costos.combustible | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-excel" (click)="descargarExcel(preliq.id)">
+          📊 Descargar Excel
+        </button>
+        <button class="btn-pdf" (click)="descargarPDF(preliq.id)">
+          📄 Descargar PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando preliquidaciones...</p>
+  </div>
+
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div class="pagination" *ngIf="!loading && preliquidaciones.length > 0">
+    <button 
+      class="btn-pagination" 
+      (click)="cambiarPagina(paginaActual - 1)"
+      [disabled]="paginaActual === 0"
+    >
+      ← Anterior
+    </button>
+    <span class="pagination-info">
+      Página {{ paginaActual + 1 }} de {{ totalPaginas }}
+      ({{ totalElementos }} registros)
+    </span>
+    <button 
+      class="btn-pagination" 
+      (click)="cambiarPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= totalPaginas - 1"
+    >
+      Siguiente →
+    </button>
+  </div>
+</div>

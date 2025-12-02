@@ -1,0 +1,163 @@
+<div class="container">
+  <div class="breadcrumbs">
+    <span class="breadcrumb-item active">Hojas de Viaje</span>
+  </div>
+
+  <div class="header">
+    <div>
+      <h1 class="title">HOJAS DE VIAJE</h1>
+      <p class="subtitle">VERIFICAMOS LAS ENTREGAS ANTERIORES</p>
+    </div>
+    <button class="btn-primary" (click)="generarNuevaHoja()">
+      + GENERAR HOJA DE VIAJE
+    </button>
+  </div>
+
+  <div class="filters-card">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Buscar por código:</label>
+        <input 
+          type="text" 
+          placeholder="Codigo de viaje" 
+          [(ngModel)]="filtros.codigoViaje"
+          (input)="buscarConDebounce()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Chofer:</label>
+        <input 
+          type="text" 
+          placeholder="Nombre del chofer" 
+          [(ngModel)]="filtros.chofer"
+          (input)="buscarConDebounce()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Estado:</label>
+        <select [(ngModel)]="filtros.estado" (change)="buscar()" class="filter-input">
+          <option value="">Todos</option>
+          <option value="PENDIENTE">Pendiente</option>
+          <option value="EN_RUTA">En Ruta</option>
+          <option value="COMPLETADO">Completado</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Desde:</label>
+        <input 
+          type="date" 
+          [(ngModel)]="filtros.fechaInicio"
+          (change)="buscar()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <label>Hasta:</label>
+        <input 
+          type="date" 
+          [(ngModel)]="filtros.fechaFin"
+          (change)="buscar()"
+          class="filter-input"
+        />
+      </div>
+
+      <div class="filter-group">
+        <button class="btn-clear" (click)="limpiarFiltros()">
+          🗑️ Limpiar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="viaje-list">
+    <div *ngIf="!loading && hojasViaje.length === 0" class="empty-state">
+      <p>📋 No hay hojas de viaje registradas</p>
+      <p class="empty-subtitle">Genera una nueva hoja de viaje para comenzar</p>
+    </div>
+    
+    <div *ngFor="let viaje of hojasViaje" class="viaje-card">
+      <div class="viaje-header">
+        <div>
+          <h3 class="viaje-codigo">{{ viaje.codigo }}</h3>
+          <button class="btn-secondary" (click)="verDetalles(viaje.id)">
+            Detalles
+          </button>
+        </div>
+        <span 
+          class="badge" 
+          [class.completado]="viaje.estado === 'COMPLETADO'"
+          [class.en-ruta]="viaje.estado === 'EN_RUTA'"
+          [class.pendiente]="viaje.estado === 'PENDIENTE'"
+        >
+          {{ viaje.estado }}
+        </span>
+      </div>
+
+      <div class="viaje-info">
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Fecha Salida:</span>
+            <span class="value">{{ viaje.fechaSalida | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Chofer:</span>
+            <span class="value">{{ viaje.chofer.nombre }} {{ viaje.chofer.apellido }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Vehiculo:</span>
+            <span class="value">{{ viaje.vehiculo.placa }} - {{ viaje.vehiculo.marca }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Ruta:</span>
+            <span class="value">{{ viaje.ruta.origen }} → {{ viaje.ruta.destino }}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Distancia:</span>
+            <span class="value">{{ viaje.ruta.distanciaKm }} km</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Entregas:</span>
+            <span class="value">{{ viaje.entregas?.length || 0 }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Cargando hojas de viaje...</p>
+  </div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && hojasViaje.length > 0" class="pagination">
+    <button 
+      class="btn-pagination" 
+      (click)="cambiarPagina(paginaActual - 1)"
+      [disabled]="paginaActual === 0"
+    >
+      ← Anterior
+    </button>
+    <span class="pagination-info">
+      Página {{ paginaActual + 1 }} de {{ totalPaginas }}
+      ({{ totalElementos }} registros)
+    </span>
+    <button 
+      class="btn-pagination" 
+      (click)="cambiarPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= totalPaginas - 1"
+    >
+      Siguiente →
+    </button>
+  </div>
+</div>
