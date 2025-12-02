@@ -107,4 +107,28 @@ export class HojaViajeListComponent implements OnInit {
   generarNuevaHoja(): void {
     this.router.navigate(['/hojas-viaje/nueva']);
   }
+
+  cambiarEstado(viaje: HojaViaje, nuevoEstado: string, event: Event): void {
+    event.stopPropagation();
+    
+    const mensajes: { [key: string]: string } = {
+      'EN_RUTA': `¿Marcar ${viaje.codigo} como EN RUTA?`,
+      'COMPLETADO': `¿Marcar ${viaje.codigo} como COMPLETADA?`,
+      'PENDIENTE': `¿Marcar ${viaje.codigo} como PENDIENTE?`
+    };
+
+    if (!confirm(mensajes[nuevoEstado] || '¿Cambiar el estado?')) {
+      return;
+    }
+
+    this.hojaViajeService.cambiarEstado(viaje.id, nuevoEstado).subscribe({
+      next: () => {
+        this.cargarHojasViaje();
+      },
+      error: (err) => {
+        console.error('Error al cambiar estado:', err);
+        alert('Error al cambiar el estado. Por favor, intente nuevamente.');
+      }
+    });
+  }
 }

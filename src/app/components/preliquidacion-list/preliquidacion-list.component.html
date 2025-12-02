@@ -104,10 +104,10 @@
       </div>
 
       <div class="actions">
-        <button class="btn-excel" (click)="descargarExcel(preliq.id)">
+        <button class="btn-excel" (click)="descargarExcel(preliq.id, $event)">
           📊 Descargar Excel
         </button>
-        <button class="btn-pdf" (click)="descargarPDF(preliq.id)">
+        <button class="btn-pdf" (click)="descargarPDF(preliq.id, $event)">
           📄 Descargar PDF
         </button>
       </div>

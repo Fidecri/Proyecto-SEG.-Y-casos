@@ -52,11 +52,16 @@ export class HojaViajeDetailComponent implements OnInit {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${this.hojaViaje!.codigo}.xlsx`;
+        a.download = `hoja-viaje-${this.hojaViaje!.codigo}.xlsx`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
       },
-      error: (err) => console.error('Error al descargar Excel:', err)
+      error: (err) => {
+        console.error('Error al descargar Excel:', err);
+        alert('Error al descargar el archivo Excel. Por favor, intente nuevamente.');
+      }
     });
   }
 
@@ -68,11 +73,41 @@ export class HojaViajeDetailComponent implements OnInit {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${this.hojaViaje!.codigo}.pdf`;
+        a.download = `hoja-viaje-${this.hojaViaje!.codigo}.pdf`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
       },
-      error: (err) => console.error('Error al descargar PDF:', err)
+      error: (err) => {
+        console.error('Error al descargar PDF:', err);
+        alert('Error al descargar el archivo PDF. Por favor, intente nuevamente.');
+      }
+    });
+  }
+
+  cambiarEstado(nuevoEstado: string): void {
+    if (!this.hojaViaje) return;
+
+    const mensajes: { [key: string]: string } = {
+      'EN_RUTA': '¿Marcar esta hoja de viaje como EN RUTA?',
+      'COMPLETADO': '¿Marcar esta hoja de viaje como COMPLETADA?',
+      'PENDIENTE': '¿Marcar esta hoja de viaje como PENDIENTE?'
+    };
+
+    if (!confirm(mensajes[nuevoEstado] || '¿Cambiar el estado?')) {
+      return;
+    }
+
+    this.hojaViajeService.cambiarEstado(this.hojaViaje.id, nuevoEstado).subscribe({
+      next: (response) => {
+        alert('Estado actualizado correctamente');
+        this.cargarDetalle(this.hojaViaje!.id);
+      },
+      error: (err) => {
+        console.error('Error al cambiar estado:', err);
+        alert('Error al cambiar el estado. Por favor, intente nuevamente.');
+      }
     });
   }
 

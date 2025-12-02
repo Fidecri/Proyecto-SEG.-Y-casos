@@ -10,6 +10,30 @@
   </button>
 
   <div *ngIf="hojaViaje" class="content">
+    <div class="estado-actions" style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+      <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #666;">Cambiar Estado:</h3>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button 
+          *ngIf="hojaViaje.estado === 'PENDIENTE'"
+          (click)="cambiarEstado('EN_RUTA')"
+          style="padding: 8px 16px; background: #ffc107; color: #000; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+          ➡️ Marcar EN RUTA
+        </button>
+        <button 
+          *ngIf="hojaViaje.estado === 'EN_RUTA'"
+          (click)="cambiarEstado('COMPLETADO')"
+          style="padding: 8px 16px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+          ✓ Marcar COMPLETADO
+        </button>
+        <button 
+          *ngIf="hojaViaje.estado === 'COMPLETADO'"
+          (click)="cambiarEstado('PENDIENTE')"
+          style="padding: 8px 16px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+          ↩️ Volver a PENDIENTE
+        </button>
+      </div>
+    </div>
+
     <div class="info-card">
       <h2 class="section-title">INFORMACION DEL CHOFER Y VEHICULO</h2>
       <div class="info-grid">

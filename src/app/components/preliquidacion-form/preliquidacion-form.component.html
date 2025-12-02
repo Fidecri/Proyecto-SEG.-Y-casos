@@ -8,14 +8,22 @@
       <h2 class="modal-title">Generar Hoja de Preliquidación</h2>
 
       <form [formGroup]="preliqForm" (ngSubmit)="onSubmit()">
+        <div *ngIf="hojasViaje.length === 0" class="warning-message" style="margin-bottom: 20px; padding: 15px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 4px; color: #856404;">
+          ⚠️ <strong>No hay hojas de viaje completadas disponibles.</strong><br>
+          Para crear una preliquidación, primero debes completar una hoja de viaje.
+        </div>
+
         <div class="form-group">
-          <label>Hoja de Viaje</label>
+          <label>Hoja de Viaje (Solo Completadas)</label>
           <select formControlName="hojaViajeId" class="form-control">
-            <option value="">Seleccione una hoja de viaje</option>
+            <option value="">Seleccione una hoja de viaje completada</option>
             <option *ngFor="let viaje of hojasViaje" [value]="viaje.id">
-              {{ viaje.codigo }} - {{ viaje.ruta.origen }} → {{ viaje.ruta.destino }}
+              {{ viaje.codigo }} - {{ viaje.chofer.nombre }} {{ viaje.chofer.apellido }} | {{ viaje.ruta.origen }} → {{ viaje.ruta.destino }}
             </option>
           </select>
+          <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+            Solo se muestran hojas de viaje con estado COMPLETADO
+          </small>
         </div>
 
         <div class="form-row">

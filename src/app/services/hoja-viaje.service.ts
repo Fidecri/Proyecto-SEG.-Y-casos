@@ -56,17 +56,23 @@ export class HojaViajeService {
 
   descargarExcel(id: number): Observable<Blob> {
     return this.http.get(`${this.apiUrl}/${id}/descargar/excel`, { 
-      responseType: 'blob' 
+      responseType: 'blob',
+      observe: 'body'
     });
   }
 
   descargarPDF(id: number): Observable<Blob> {
     return this.http.get(`${this.apiUrl}/${id}/descargar/pdf`, { 
-      responseType: 'blob' 
+      responseType: 'blob',
+      observe: 'body'
     });
   }
 
   actualizarHojaViaje(id: number, data: any): Observable<any> {
     return this.http.put(`${this.apiUrl}/${id}`, data);
+  }
+
+  cambiarEstado(id: number, nuevoEstado: string): Observable<any> {
+    return this.http.patch(`${this.apiUrl}/${id}/estado`, { estado: nuevoEstado });
   }
 }

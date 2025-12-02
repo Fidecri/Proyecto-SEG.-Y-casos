@@ -111,31 +111,49 @@ export class PreliquidacionListComponent implements OnInit {
     this.router.navigate(['/preliquidaciones/nueva']);
   }
 
-  descargarExcel(id: number): void {
+  descargarExcel(id: number, event?: Event): void {
+    if (event) event.stopPropagation();
+    
+    const preliq = this.preliquidaciones.find(p => p.id === id);
+    
     this.preliquidacionService.descargarExcel(id).subscribe({
       next: (blob) => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `preliquidacion-${id}.xlsx`;
+        a.download = `preliquidacion-${preliq?.codigo || id}.xlsx`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
       },
-      error: (err) => console.error('Error al descargar Excel:', err)
+      error: (err) => {
+        console.error('Error al descargar Excel:', err);
+        alert('Error al descargar el archivo Excel. Por favor, intente nuevamente.');
+      }
     });
   }
 
-  descargarPDF(id: number): void {
+  descargarPDF(id: number, event?: Event): void {
+    if (event) event.stopPropagation();
+    
+    const preliq = this.preliquidaciones.find(p => p.id === id);
+    
     this.preliquidacionService.descargarPDF(id).subscribe({
       next: (blob) => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `preliquidacion-${id}.pdf`;
+        a.download = `preliquidacion-${preliq?.codigo || id}.pdf`;
+        document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         window.URL.revokeObjectURL(url);
       },
-      error: (err) => console.error('Error al descargar PDF:', err)
+      error: (err) => {
+        console.error('Error al descargar PDF:', err);
+        alert('Error al descargar el archivo PDF. Por favor, intente nuevamente.');
+      }
     });
   }
 }

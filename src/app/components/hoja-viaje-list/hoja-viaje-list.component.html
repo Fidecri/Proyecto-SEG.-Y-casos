@@ -130,6 +130,29 @@
             <span class="value">{{ viaje.entregas?.length || 0 }}</span>
           </div>
         </div>
+        
+        <div class="info-row" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button 
+              *ngIf="viaje.estado === 'PENDIENTE'"
+              (click)="cambiarEstado(viaje, 'EN_RUTA', $event)"
+              style="padding: 6px 12px; background: #ffc107; color: #000; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;">
+              ➡️ En Ruta
+            </button>
+            <button 
+              *ngIf="viaje.estado === 'EN_RUTA'"
+              (click)="cambiarEstado(viaje, 'COMPLETADO', $event)"
+              style="padding: 6px 12px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;">
+              ✓ Completar
+            </button>
+            <button 
+              *ngIf="viaje.estado === 'COMPLETADO'"
+              (click)="cambiarEstado(viaje, 'PENDIENTE', $event)"
+              style="padding: 6px 12px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;">
+              ↩️ Pendiente
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

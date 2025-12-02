@@ -45,13 +45,15 @@ export class HojaPreliquidacionService {
 
   descargarExcel(id: number): Observable<Blob> {
     return this.http.get(`${this.apiUrl}/${id}/descargar/excel`, { 
-      responseType: 'blob' 
+      responseType: 'blob',
+      observe: 'body'
     });
   }
 
   descargarPDF(id: number): Observable<Blob> {
     return this.http.get(`${this.apiUrl}/${id}/descargar/pdf`, { 
-      responseType: 'blob' 
+      responseType: 'blob',
+      observe: 'body'
     });
   }
 }
